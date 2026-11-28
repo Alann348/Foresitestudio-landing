@@ -1,0 +1,255 @@
+/* Foresite Studio – tulossa pian -sivu
+   Värit: muste #0D0E11, paperi #F3F2EE, lime #C8F031, vihreä #8FE36B, syvä vihreä #0E9F6E
+   Fontit: Unbounded (logo ja otsikot), Inter (leipäteksti), JetBrains Mono (pienet koodimaiset tekstit) */
+
+:root {
+  --ink: #0D0E11;
+  --paper: #F3F2EE;
+  --lime: #C8F031;
+  --green: #8FE36B;
+  --deep: #0E9F6E;
+  --soft: #C9CDD3;
+  --grey: #9BA0A8;
+  --grad: linear-gradient(120deg, var(--lime), var(--deep));
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--ink); scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font: 17px/1.6 Inter, system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+h1, h2, h3 { margin: 0; font-family: Unbounded, sans-serif; }
+
+/* Valoläiskät saavat valua osiosta toiseen, mutta main leikkaa ne sivun reunoilla */
+main { overflow: clip; }
+
+/* ---------- Yläpalkki ---------- */
+.bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 64px;
+  z-index: 10;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(13, 14, 17, var(--bar-a, 0));
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border-bottom: 1px solid rgba(255, 255, 255, var(--bar-b, 0));
+}
+
+.bar-logo {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  font-family: Unbounded, sans-serif;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s, visibility .3s;
+}
+.bar-logo.is-visible { opacity: 1; visibility: visible; }
+.bar-logo__word {
+  font-weight: 700;
+  font-size: 18px;
+  white-space: pre;
+  text-shadow: -1px 0 var(--deep), 1px 0 var(--lime);
+}
+.bar-logo__studio {
+  font-size: 9px;
+  letter-spacing: .6em;
+  margin: 5px -.6em 0 0;
+}
+
+.progress {
+  position: absolute;
+  left: 0;
+  top: 64px;
+  height: 3px;
+  width: 0;
+  background: linear-gradient(90deg, var(--lime), var(--green));
+}
+
+button:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  padding: 120px 6% 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform, opacity;
+}
+.hero-logo__word {
+  display: block;
+  font-weight: 700;
+  font-size: clamp(52px, 12vw, 176px);
+  line-height: .82;
+  letter-spacing: -.01em;
+  white-space: pre;
+  /* --split ja --jx päivittyvät JS:stä vierityksen mukaan */
+  text-shadow: calc(var(--split, 1.5px) * -1) 0 var(--deep), var(--split, 1.5px) 0 var(--lime);
+  transform: translateX(var(--jx, 0px));
+}
+.hero-logo__studio {
+  font-family: Unbounded, sans-serif;
+  font-weight: 400;
+  font-size: clamp(12px, 1.4vw, 20px);
+  letter-spacing: .6em;
+  margin: 6px -.6em 0 0;
+}
+
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--grey);
+}
+.hint__line {
+  display: block;
+  width: 2px;
+  height: 28px;
+  background: linear-gradient(var(--lime), transparent);
+  animation: pulse 1.8s ease-in infinite;
+}
+
+/* ---------- Valoläiskät ---------- */
+.glow {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+.glow--hero { width: 620px; height: 620px; left: -200px; bottom: -300px; background: radial-gradient(circle, var(--lime), transparent 70%); opacity: .18; }
+.glow--a { width: 640px; height: 640px; left: -160px; top: 30%; background: radial-gradient(circle, var(--lime), transparent 70%); opacity: .35; }
+.glow--b { width: 540px; height: 540px; right: -140px; top: -80px; background: radial-gradient(circle, var(--deep), transparent 70%); opacity: .28; animation-delay: -6s; }
+.glow--c { width: 460px; height: 460px; right: 18%; bottom: -160px; background: radial-gradient(circle, var(--green), transparent 70%); opacity: .25; animation-delay: -11s; }
+
+/* ---------- Tulossa pian ---------- */
+.soon {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  padding: 140px 6% 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 56px;
+}
+.soon__intro {
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+}
+.kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  letter-spacing: .25em;
+  color: var(--lime);
+}
+.soon__title {
+  font-weight: 800;
+  font-size: clamp(44px, 8vw, 112px);
+  line-height: .98;
+  letter-spacing: -.02em;
+  color: #fff;
+}
+.soon__lead { margin: 0; font-size: clamp(16px, 1.6vw, 19px); color: var(--soft); }
+
+/* Lasikortit (glassmorphism) */
+.glass {
+  background: linear-gradient(145deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .04));
+  border: 1px solid rgba(255, 255, 255, .16);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .22);
+  border-radius: 24px;
+}
+
+.cards {
+  width: 100%;
+  max-width: 1180px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+.card {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform .3s, border-color .3s;
+}
+.card:hover { transform: translateY(-4px); border-color: rgba(200, 240, 49, .45); }
+.card h3 { font-size: 20px; }
+.card p { margin: 0; color: var(--soft); }
+
+.dot {
+  display: block;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 6px solid transparent;
+  background: linear-gradient(#17191D, #17191D) padding-box, var(--grad) border-box;
+}
+.dot--filled { border: 0; background: var(--grad); }
+
+.foot { font-size: 14px; color: var(--grey); }
+
+/* ---------- Animaatiot ---------- */
+@keyframes drift { to { transform: translate(6%, -8%) scale(1.12); } }
+@keyframes pulse {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+@media (max-width: 760px) {
+  .bar { padding: 0 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .glow, .hint__line { animation: none; }
+  .card, .bar-logo { transition: none; }
+}

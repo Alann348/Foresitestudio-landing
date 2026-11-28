@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foresite Studio – tulossa pian</title>
+  <meta name="description" content="Foresite Studio – käsin koodatut verkkosivut pienyrityksille ja yksityishenkilöille. Sivut rakentuvat parhaillaan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;800&family=JetBrains+Mono:wght@500&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Yläpalkki: lasipinta ja pieni logo ilmestyvät, kun iso logo on vieritetty pois -->
+  <header class="bar" id="bar">
+    <button class="bar-logo" id="barLogo" type="button" aria-label="Foresite Studio, takaisin alkuun" tabindex="-1">
+      <span class="bar-logo__word" id="barWord">FORESITE</span>
+      <span class="bar-logo__studio">STUDIO</span>
+    </button>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <!-- HERO: iso logo, dekoodaus latautuessa, glitchaa pois vieritettäessä -->
+    <section class="hero" id="hero">
+      <div class="glow glow--hero" aria-hidden="true"></div>
+      <h1 class="hero-logo" id="heroLogo" aria-label="Foresite Studio">
+        <span class="hero-logo__word" id="heroWord" aria-hidden="true">FORESITE</span>
+        <span class="hero-logo__studio" aria-hidden="true">STUDIO</span>
+      </h1>
+      <div class="hint" id="hint" aria-hidden="true">Vieritä<span class="hint__line"></span></div>
+    </section>
+
+    <!-- TULOSSA PIAN -->
+    <section class="soon" id="tulossa">
+      <div class="glow glow--a" aria-hidden="true"></div>
+      <div class="glow glow--b" aria-hidden="true"></div>
+      <div class="glow glow--c" aria-hidden="true"></div>
+
+      <div class="soon__intro">
+        <span class="kicker">// RAKENTEILLA</span>
+        <h2 class="soon__title">Tulossa pian</h2>
+        <p class="soon__lead">Foresite Studion sivut rakentuvat parhaillaan. Tässä esimakua siitä, mitä on tulossa.</p>
+      </div>
+
+      <div class="cards">
+        <article class="glass card">
+          <span class="dot" aria-hidden="true"></span>
+          <h3>Verkkosivut</h3>
+          <p>Käsin koodatut HTML-, CSS- ja JS-sivut. Kevyet, nopeat ja helpot ylläpitää ilman raskasta julkaisualustaa.</p>
+        </article>
+        <article class="glass card">
+          <span class="dot dot--filled" aria-hidden="true"></span>
+          <h3>Käyttöönotto</h3>
+          <p>Opastan domainin, hostingin ja työsähköpostin hankinnassa. Palvelut ovat sinun nimissäsi.</p>
+        </article>
+        <article class="glass card">
+          <span class="dot" aria-hidden="true"></span>
+          <h3>Jatkuva kehitys</h3>
+          <p>Muutospyynnöt tiketteinä, ja ne hoidetaan jonossa. Ei tuntilaskutusta pienistä korjauksista.</p>
+        </article>
+      </div>
+
+      <footer class="foot">Foresite Studio · Vaasa</footer>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
